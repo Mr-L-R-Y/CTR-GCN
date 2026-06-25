@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+work_dir/
+data/ntu/raw_data/
+data/ntu120/raw_data/
+dist/
+*.pt
+*.pkl

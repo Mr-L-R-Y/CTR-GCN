@@ -1,0 +1,52 @@
+work_dir: ./work_dir/smoke/light_st_transformer
+
+feeder: feeders.feeder_ntu.Feeder
+train_feeder_args:
+  data_path: data/toy/NTU60_SMOKE.npz
+  split: train
+  debug: False
+  random_choose: False
+  random_shift: False
+  random_move: False
+  window_size: 64
+  normalization: False
+  random_rot: False
+  p_interval: [1]
+  vel: False
+  bone: False
+
+test_feeder_args:
+  data_path: data/toy/NTU60_SMOKE.npz
+  split: test
+  window_size: 64
+  p_interval: [1]
+  vel: False
+  bone: False
+  debug: False
+
+model: src.models.lightweight_transformer.model.Model
+model_args:
+  num_class: 60
+  num_point: 25
+  num_person: 2
+  graph: graph.ntu_rgb_d.Graph
+  graph_args:
+    labeling_mode: spatial
+  embed_dim: 96
+  depth: 4
+  num_heads: 4
+  window_size: 8
+  drop_out: 0.1
+
+weight_decay: 0.0004
+base_lr: 0.01
+lr_decay_rate: 0.1
+step: [10]
+warm_up_epoch: 1
+
+device: [0]
+batch_size: 4
+test_batch_size: 4
+num_epoch: 1
+nesterov: True
+num_worker: 0
